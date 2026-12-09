@@ -3,9 +3,11 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+ "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:getCoffees": "esbuild functions/getCoffees.ts --bundle --platform=node --target=node22 --format=cjs --outfile=dist/getCoffees/index.js",
+    "package:getCoffees": "npm run typecheck && npm run build:getCoffees && cd dist/getCoffees && zip -FS ../getCoffees.zip index.js"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -13,6 +15,7 @@
   "devDependencies": {
     "@types/aws-lambda": "^8.10.164",
     "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
     "typescript": "^7.0.2"
   },
   "dependencies": {
